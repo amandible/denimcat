@@ -11,6 +11,7 @@ export {
   parsePersistedRoomData,
 } from './rooms/roomRepository';
 export { generateRoomCode } from './rooms/roomCode';
+export { buildClonedRoomForHotseat } from './rooms/roomClone';
 export { getDb, ensureSchema } from './db/client';
 export {
   type AuthRepository,

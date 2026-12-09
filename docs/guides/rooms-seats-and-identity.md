@@ -122,3 +122,17 @@ Every room change is saved to the repository as a full snapshot. Saves
 and deletes for one room go through a per-room queue (`enqueueWrite` in
 `roomCore.ts`), so they reach the database in the order they were
 issued.
+
+## Cloning a room to reproduce a bug
+
+`packages/server/src/scripts/clone-room-to-hotseat.ts` (`npm run clone-room -w @denimcat/server -- <roomCode>`)
+copies a room's current `gameState` into a brand-new room and
+pre-assigns every seat's `knownAccounts` entry to one admin account
+(`buildClonedRoomForHotseat` in `packages/platform/src/rooms/roomClone.ts`),
+so opening it is just an ordinary `join_room` for each seat — no live
+seat records exist yet, so there's nothing to race or take over. It's a
+one-time snapshot, not a live mirror of the source room, and is fully
+playable afterward (not read-only). `knownEmails` is deliberately never
+copied, since turn/game-end notifications fire off `knownEmails`
+unconditionally — copying it would email the source room's real players
+about moves made in the clone.
