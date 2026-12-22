@@ -107,7 +107,19 @@ export function App() {
     if (route.kind === 'auth-verify') return <VerifyView token={route.token} onVerified={handleVerified} />;
     if (session === 'checking' || session === 'waking' || session === 'unreachable') {
       return (
-        <main style={{ maxWidth: 420, margin: '0 auto', minHeight: '100vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 16px' }}>
+        <main
+          style={{
+            maxWidth: 420,
+            margin: '0 auto',
+            minHeight: '100vh',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            alignItems: 'center',
+            textAlign: 'center',
+            padding: '0 16px',
+          }}
+        >
           {session === 'checking' && <p style={{ color: 'var(--muted)' }}>Loading…</p>}
           {session === 'waking' && <p style={{ color: 'var(--muted)' }}>Waking up the server — this can take a few seconds…</p>}
           {session === 'unreachable' && (
