@@ -1,6 +1,8 @@
 import 'dotenv/config';
 import { createServer } from 'node:http';
+import { fileURLToPath } from 'node:url';
 import { Server } from 'socket.io';
+import { projectPort } from '../../../scripts/dev-port';
 import {
   RoomStore,
   attachSocketHandlers,
@@ -122,7 +124,10 @@ async function main() {
   registerGame(tashKalarModule);
   registerGame(kingsGateModule);
 
-  const port = Number(process.env.PORT ?? 4000);
+  // Same repo-root seed as packages/client/vite.config.ts's own computation
+  // — see the port convention noted in ~/code/CLAUDE.md.
+  const repoRoot = fileURLToPath(new URL('../../..', import.meta.url));
+  const port = Number(process.env.PORT ?? projectPort(repoRoot));
   httpServer.listen(port, () => {
     const persistence = process.env.DATABASE_URL ? 'Neon (Postgres)' : 'in-memory only (no DATABASE_URL set)';
     console.log(`denimcat server listening on :${port} — persistence: ${persistence}`);

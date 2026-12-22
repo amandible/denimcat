@@ -13,6 +13,12 @@ primary_region = "iad"
 [build]
   dockerfile = "Dockerfile"
 
+# Must match [http_service].internal_port below — without it, the server
+# falls back to a locally-deterministic hashed port (see scripts/dev-port.mjs
+# and ~/code/CLAUDE.md), not 4000.
+[env]
+  PORT = "4000"
+
 [http_service]
   internal_port = 4000
   force_https = true
