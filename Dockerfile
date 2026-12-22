@@ -11,6 +11,10 @@
 # caused a silent production crash (ERR_MODULE_NOT_FOUND) when a new engine
 # package was added but not also added here. With more games planned, a new
 # package should never need a Dockerfile change to deploy correctly.
+#
+# scripts/ is also copied: packages/server/src/index.ts imports
+# scripts/dev-port.ts at runtime (see docs/running-locally.md), and missing
+# it here crashed production the same way (ERR_MODULE_NOT_FOUND on boot).
 
 FROM node:22-slim
 
@@ -19,6 +23,7 @@ WORKDIR /app
 COPY package.json package-lock.json tsconfig.base.json ./
 COPY packages packages
 COPY private-games private-games
+COPY scripts scripts
 
 RUN npm ci
 
